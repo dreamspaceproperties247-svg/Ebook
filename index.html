@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#060914">
+<title>Xyronova Studio | Digital Knowledge Store</title>
+<meta name="description" content="Explore ebooks on technology, creativity, personal growth and business at Xyronova Studio.">
+
+<style>
+:root{
+--bg:#060914;
+--panel:#101729;
+--panel2:#151f35;
+--blue:#438cff;
+--cyan:#48e4ff;
+--gold:#ffd166;
+--text:#f4f7ff;
+--muted:#9aa8c4;
+--border:rgba(255,255,255,.09)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:radial-gradient(ellipse at 15% 0%,#10254a 0,transparent 35%),
+radial-gradient(ellipse at 90% 20%,#15203c 0,transparent 30%),var(--bg);
+color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh
+}
+button,input{font:inherit}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* LOADING SCREEN */
+#loader{
+position:fixed;inset:0;z-index:99999;
+background:radial-gradient(circle at center,#10264b 0%,#060914 65%);
+display:flex;justify-content:center;align-items:center;
+transition:opacity .8s ease,visibility .8s ease
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{text-align:center;animation:loaderAppear 1s ease}
+.loader-logo{
+font-size:75px;font-weight:950;letter-spacing:-8px;
+background:linear-gradient(135deg,#fff,#4b9bff,#49eaff);
+color:transparent;background-clip:text
+}
+.loader-logo span{color:#43eaff}
+.loader-ring{
+width:90px;height:90px;border:2px solid #172b4c;
+border-top-color:#48e4ff;border-right-color:#438cff;
+border-radius:50%;margin:25px auto;
+animation:loaderSpin 1s linear infinite;
+box-shadow:0 0 30px #168cff20
+}
+.loader-content h2{font-size:23px;letter-spacing:4px;color:white}
+.loader-content h2 span{color:#48e4ff}
+.loader-content p{font-size:10px;letter-spacing:3px;color:#8299bb;margin-top:12px}
+.loading-track{
+width:220px;height:4px;border-radius:10px;background:#17233a;
+overflow:hidden;margin:35px auto 15px
+}
+.loading-progress{
+width:0;height:100%;
+background:linear-gradient(90deg,#438cff,#48e4ff);
+animation:loaderProgress 2.2s ease forwards
+}
+.loader-content small{color:#7185a5;font-size:11px}
+@keyframes loaderSpin{to{transform:rotate(360deg)}}
+@keyframes loaderProgress{to{width:100%}}
+@keyframes loaderAppear{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* NAVIGATION */
+header{
+position:sticky;top:0;z-index:20;
+background:rgba(6,9,20,.82);backdrop-filter:blur(18px);
+border-bottom:1px solid var(--border)
+}
+.nav{
+max-width:1200px;margin:auto;padding:18px 22px;
+display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}
+.navlinks a:hover{color:white}
+.saved-btn{
+border:1px solid #35578d;background:#132343;color:white;
+padding:11px 16px;border-radius:12px;font-weight:700
+}
+
+/* HERO */
+.hero{max-width:1200px;margin:auto;padding:85px 22px 65px;text-align:center}
+.pill{
+display:inline-block;border:1px solid #244d7d;background:#10223e;
+color:#83dfff;border-radius:30px;padding:8px 14px;
+font-size:12px;letter-spacing:1px;text-transform:uppercase
+}
+.hero h1{
+font-size:clamp(38px,7vw,76px);line-height:1.04;
+letter-spacing:-3px;margin:25px auto 20px;max-width:900px
+}
+.gradient{
+background:linear-gradient(90deg,#65a5ff,#55e7ff,#b8a4ff);
+-webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{max-width:650px;margin:auto;color:var(--muted);font-size:17px;line-height:1.8}
+.hero-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{
+border:0;padding:14px 20px;border-radius:12px;font-weight:800;
+display:inline-flex;align-items:center;justify-content:center;gap:8px
+}
+.primary{
+background:linear-gradient(100deg,#367dff,#42d9f5);color:#06101e;
+box-shadow:0 8px 30px #237bff30
+}
+.secondary{background:#151e31;border:1px solid var(--border);color:white}
+.stats{display:flex;justify-content:center;gap:45px;flex-wrap:wrap;margin-top:45px}
+.stat strong{display:block;font-size:24px}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* BOOK LIBRARY */
+.section{max-width:1200px;margin:auto;padding:30px 22px 75px}
+.section-head{
+display:flex;justify-content:space-between;align-items:end;
+gap:20px;flex-wrap:wrap;margin-bottom:25px
+}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}
+.section h2{font-size:clamp(26px,4vw,38px);margin-top:8px;letter-spacing:-1px}
+.searchrow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.searchrow input{
+flex:1;min-width:210px;background:#0d1425;border:1px solid var(--border);
+border-radius:12px;padding:14px;color:white;outline:none
+}
+.searchrow input:focus{border-color:var(--blue)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filter{
+border:1px solid var(--border);background:#101729;color:#b8c5dc;
+padding:9px 14px;border-radius:30px
+}
+.filter.active{background:#244a83;color:white;border-color:#478bff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{
+background:linear-gradient(160deg,#121c30,#0b1120);
+border:1px solid var(--border);border-radius:20px;overflow:hidden;
+transition:transform .25s,border-color .25s,box-shadow .25s
+}
+.card:hover{transform:translateY(-7px);border-color:#397bd4;box-shadow:0 18px 45px #0005}
+.cover{
+height:290px;background:#10192b;display:flex;align-items:center;
+justify-content:center;padding:20px;position:relative
+}
+.cover img{
+height:100%;max-width:100%;object-fit:contain;
+filter:drop-shadow(0 15px 18px #0007);transition:transform .3s
+}
+.card:hover .cover img{transform:scale(1.04)}
+.category{
+position:absolute;top:14px;left:14px;font-size:11px;
+background:#07101edc;border:1px solid #ffffff20;padding:7px 10px;border-radius:20px
+}
+.heart{
+position:absolute;right:14px;top:12px;width:38px;height:38px;
+border-radius:50%;background:#07101edc;border:1px solid #ffffff25;color:white;font-size:19px
+}
+.heart.saved{color:#ff6d9a}
+.cardbody{padding:20px}
+.cardbody h3{font-size:19px;line-height:1.4;margin-bottom:10px}
+.cardbody p{font-size:13px;color:var(--muted);line-height:1.7;min-height:45px}
+.cardfoot{display:flex;gap:10px;margin-top:18px}
+.cardfoot a,.cardfoot button{
+flex:1;text-align:center;padding:12px 9px;border-radius:10px;font-size:13px;font-weight:800
+}
+.buy{background:linear-gradient(100deg,#438cff,#46dcf2);color:#06101d;border:0}
+.details{background:#19243a;color:white;border:1px solid var(--border)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:45px}
+
+/* ABOUT */
+.banner{
+border:1px solid #29436b;border-radius:24px;padding:40px;
+background:linear-gradient(120deg,#102449,#101629 70%);
+display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap
+}
+.banner p{color:var(--muted);line-height:1.8;max-width:650px;margin-top:10px}
+footer{
+border-top:1px solid var(--border);padding:35px 22px;
+color:var(--muted);text-align:center;font-size:13px
+}
+footer strong{color:white}
+
+/* SAVED BOOK DRAWER */
+.overlay{position:fixed;inset:0;background:#0009;z-index:40;display:none}
+.drawer{
+position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);
+background:#0b1221;border-left:1px solid var(--border);padding:25px;
+transform:translateX(105%);transition:transform .3s;overflow:auto
+}
+.drawer.open{transform:translateX(0)}
+.overlay.open{display:block}
+.drawerhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{
+background:#1a263b;color:white;border:1px solid var(--border);
+padding:8px 13px;border-radius:9px
+}
+.saveditem{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--border)}
+.saveditem img{width:75px;height:95px;object-fit:contain;background:#10192b;border-radius:8px}
+.saveditem h4{font-size:14px;margin:5px 0 12px}
+.remove{background:none;color:#ff8ca9;border:0;font-size:12px}
+
+/* DETAILS MODAL */
+.modal{
+position:fixed;z-index:50;inset:0;background:#000b;
+display:none;align-items:center;justify-content:center;padding:20px
+}
+.modal.open{display:flex}
+.modalbox{
+background:#111b2e;border:1px solid var(--border);border-radius:20px;
+max-width:650px;width:100%;padding:28px;position:relative
+}
+.modalbox h3{font-size:25px;margin:15px 0}
+.modalbox p{color:var(--muted);line-height:1.8;margin-bottom:20px}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.nav{padding:14px}.navlinks{display:none}
+.hero{padding:65px 18px 45px}.hero h1{letter-spacing:-1.5px}
+.stats{gap:25px}.section{padding:25px 15px 55px}
+.grid{grid-template-columns:1fr}.cover{height:310px}.banner{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PREMIUM STARTUP LOADER -->
+<div id="loader">
+ <div class="loader-content">
+  <div class="loader-logo">X<span>Y</span></div>
+  <div class="loader-ring"></div>
+  <h2>XYRONOVA <span>STUDIO</span></h2>
+  <p>LEARN. BUILD. CREATE. INNOVATE.</p>
+  <div class="loading-track"><div class="loading-progress"></div></div>
+  <small>Preparing your experience...</small>
+ </div>
+</div>
+
+<header>
+<nav class="nav">
+<a class="logo" href="#">XYRONOVA<span> STUDIO</span></a>
+<div class="navlinks">
+<a href="#books">Explore Books</a>
+<a href="#about">About</a>
+</div>
+<button class="saved-btn" onclick="openDrawer()">♡ Saved <span id="savedCount">0</span></button>
+</nav>
+</header>
+
+<section class="hero">
+<span class="pill">Your next level starts here</span>
+<h1>Knowledge that helps you<br><span class="gradient">build your future.</span></h1>
+<p>Discover practical digital guides designed to help you learn new skills,
+explore technology, grow personally and unlock your creative potential.</p>
+<div class="hero-actions">
+<a class="btn primary" href="#books">Explore the Library ↗</a>
+<a class="btn secondary" href="#about">Discover Xyronova</a>
+</div>
+<div class="stats">
+<div class="stat"><strong>07</strong><span>Digital Guides</span></div>
+<div class="stat"><strong>∞</strong><span>Possibilities</span></div>
+<div class="stat"><strong>24/7</strong><span>Learn at Your Pace</span></div>
+</div>
+</section>
+
+<section class="section" id="books">
+<div class="section-head">
+<div><div class="eyebrow">The digital library</div><h2>Explore the collection</h2></div>
+</div>
+<div class="searchrow">
+<input id="search" placeholder="Search ebooks, topics or skills..." oninput="renderBooks()">
+</div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="bookGrid"></div>
+</section>
+
+<section class="section" id="about">
+<div class="banner">
+<div>
+<div class="eyebrow">Xyronova Studio</div>
+<h2>Learn. Build. Create. Innovate.</h2>
+<p>A digital knowledge brand built around accessible learning and useful ideas.
+Choose a guide, explore a subject and take your next step at your own pace.</p>
+</div>
+<a class="btn primary" href="#books">Find Your Next Ebook ↗</a>
+</div>
+</section>
+
+<footer>
+<strong>XYRONOVA STUDIO</strong><br><br>
+Learn. Build. Create. Innovate.<br><br>
+© <span id="year"></span> Xyronova Studio. All rights reserved.
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+<div class="drawerhead">
+<h2>Your Saved Books</h2>
+<button class="close" onclick="closeDrawer()">✕</button>
+</div>
+<p style="color:var(--muted);font-size:13px;margin-bottom:20px">
+Save titles here for easy access. Purchases are completed individually on Selar.
+</p>
+<div id="savedList"></div>
+</aside>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modalbox" id="modalContent"></div>
+</div>
+
+<script>
+const books=[
+{id:"coding",title:"The Full Guide to Coding & Programming",category:"Technology",image:"assets/coding-programming.png",description:"Explore programming concepts, coding fundamentals and practical development skills.",link:"https://selar.com/6571klm1e5"},
+{id:"ai",title:"The Complete Guide to Artificial Intelligence",category:"Technology",image:"assets/artificial-intelligence.png",description:"Discover AI concepts, applications and the evolving world of intelligent technology.",link:"https://selar.com/f3mpu89kt1"},
+{id:"web",title:"The Complete Guide to Web Development",category:"Technology",image:"assets/web-development.png",description:"Learn about building websites, web technologies and the foundations of the modern web.",link:"https://selar.com/0v60oi4sz3"},
+{id:"self",title:"The Ultimate Guide to Self-Improvement",category:"Personal Growth",image:"assets/self-improvement.png",description:"Explore personal development, habits, mindset and strategies for continued growth.",link:"https://selar.com/7111x1dg11"},
+{id:"game",title:"The Complete Guide to Game Development",category:"Creativity",image:"assets/game-development.png",description:"Discover game design, development concepts and the creative process behind games.",link:"https://selar.com/6l92681635"},
+{id:"money",title:"The Ultimate Guide to Making Money Online",category:"Business",image:"assets/making-money-online.png",description:"Explore online business ideas, digital skills and internet-based opportunities.",link:"https://selar.com/99a617091x"},
+{id:"forex",title:"Forex Trading for Beginners Masterclass 2026",category:"Finance",image:"assets/forex-trading.png",description:"An introduction to forex terminology, markets, chart concepts and trading risks.",link:"https://selar.com/22368c1393"}
+];
+
+const categories=["All","Technology","Personal Growth","Creativity","Business","Finance"];
+let activeCategory="All";
+let saved=[];
+
+try{
+saved=JSON.parse(localStorage.getItem("xyronova_saved_books")||"[]");
+if(!Array.isArray(saved))saved=[];
+}catch(e){saved=[]}
+
+const grid=document.getElementById("bookGrid");
+
+function escapeHtml(s){
+return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderFilters(){
+document.getElementById("filters").innerHTML=categories.map(c=>
+`<button class="filter ${activeCategory===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+).join("");
+}
+
+function setCategory(c){
+activeCategory=c;
+renderFilters();
+renderBooks();
+}
+
+function renderBooks(){
+const q=document.getElementById("search").value.toLowerCase();
+const filtered=books.filter(b=>
+(activeCategory==="All"||b.category===activeCategory)&&
+(b.title.toLowerCase().includes(q)||b.category.toLowerCase().includes(q)||b.description.toLowerCase().includes(q))
+);
+
+if(!filtered.length){
+grid.innerHTML='<div class="empty">No ebooks found. Try another search.</div>';
+return;
+}
+
+grid.innerHTML=filtered.map(b=>`
+<article class="card">
+<div class="cover">
+<span class="category">${b.category}</span>
+<button aria-label="Save book" class="heart ${saved.includes(b.id)?'saved':''}" onclick="toggleSaved('${b.id}')">${saved.includes(b.id)?'♥':'♡'}</button>
+<img src="${b.image}" alt="${escapeHtml(b.title)} cover"
+onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;color:#8ca4c8;text-align:center&quot;>Cover image unavailable<br>Check assets filename</span>')">
+</div>
+<div class="cardbody">
+<h3>${escapeHtml(b.title)}</h3>
+<p>${escapeHtml(b.description)}</p>
+<div class="cardfoot">
+<button class="details" onclick="showDetails('${b.id}')">Details</button>
+<a class="buy" href="${b.link}" target="_blank" rel="noopener">Get Ebook ↗</a>
+</div>
+</div>
+</article>`).join("");
+}
+
+function toggleSaved(id){
+saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+try{localStorage.setItem("xyronova_saved_books",JSON.stringify(saved))}catch(e){}
+updateSaved();
+renderBooks();
+}
+
+function updateSaved(){
+document.getElementById("savedCount").textContent=saved.length;
+document.getElementById("savedList").innerHTML=saved.length?saved.map(id=>{
+const b=books.find(x=>x.id===id);
+if(!b)return "";
+return `<div class="saveditem">
+<img src="${b.image}" alt="">
+<div>
+<h4>${escapeHtml(b.title)}</h4>
+<a class="buy btn" href="${b.link}" target="_blank" rel="noopener">Buy on Selar ↗</a><br>
+<button class="remove" onclick="toggleSaved('${id}')">Remove from saved</button>
+</div></div>`;
+}).join(""):'<p style="color:var(--muted)">No saved ebooks yet. Tap ♡ on a book to add it.</p>';
+}
+
+function openDrawer(){
+document.getElementById("drawer").classList.add("open");
+document.getElementById("overlay").classList.add("open");
+}
+function closeDrawer(){
+document.getElementById("drawer").classList.remove("open");
+document.getElementById("overlay").classList.remove("open");
+}
+
+function showDetails(id){
+const b=books.find(x=>x.id===id);
+document.getElementById("modalContent").innerHTML=`
+<button class="close" style="float:right" onclick="closeModal()">✕</button>
+<span class="pill">${b.category}</span>
+<h3>${escapeHtml(b.title)}</h3>
+<p>${escapeHtml(b.description)}</p>
+<p>Continue to this ebook's individual Selar checkout page to view its purchase details.</p>
+<a class="btn primary" href="${b.link}" target="_blank" rel="noopener">View on Selar ↗</a>
+<button class="btn secondary" onclick="toggleSaved('${id}');closeModal()">♡ Save for later</button>`;
+document.getElementById("modal").classList.add("open");
+}
+function closeModal(){document.getElementById("modal").classList.remove("open");}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+renderFilters();
+renderBooks();
+updateSaved();
+
+/* Loading animation */
+window.addEventListener("load",function(){
+const loader=document.getElementById("loader");
+setTimeout(()=>{
+loader.classList.add("hide");
+setTimeout(()=>loader.remove(),900);
+},2300);
+});
+</script>
+</body>
+</html>
